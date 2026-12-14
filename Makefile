@@ -112,20 +112,18 @@ build-man:
 	  "s/insert.version.here/$(_VERSION)/g" \
 	  "variables.rst" > \
 	  "build/variables.rst"; \
-	_MAN_HTTP_URL="$(_MAN_HTTP_URL)"; \
-	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
-	  _MAN_HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
-	fi; \
 	cp \
 	  $(MAN_FILES) \
 	  "variables.rst" \
 	  "build"; \
-	if [[ "$(_GITHUB_NS)" != ""  ]]; then \
-	  sed \
-	    "s|insert.domain.here|$${_MAN_HTTP_URL}|g" \
-	    -i \
-	    "build/variables.rst"; \
+	_MAN_HTTP_URL="$(_MAN_HTTP_URL)"; \
+	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
+	  _MAN_HTTP_URL="$(_GHPAGES_MAN_HTTP_URL)"; \
 	fi; \
+	sed \
+	  "s|insert.domain.here|$${_MAN_HTTP_URL}|g" \
+	  -i \
+	  "build/variables.rst"; \
 	make \
 	  build-man-docutils
 
