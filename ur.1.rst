@@ -20,6 +20,9 @@
    You should have received a copy of the GNU Affero General Public License
    along with this program.  If not, see <https://www.gnu.org/licenses/>.
 
+.. role:: man(strong)
+.. role:: command(strong)
+.. role:: subcommand(strong)
 
 =====
 ur
@@ -34,12 +37,12 @@ User Repository
 Synopsis
 ========
 
-ur *[options]* *package*
+:command:`ur` *[options]* *package*
 
 Description
 ===========
 
-*ur* is the reference implementation of the Ur,
+:command:`ur` is the reference implementation of the Ur,
 the decentralized, distributed, uncensorable, undeletable,
 permissionless user repository and application store
 of Life and DogeOS.
@@ -75,38 +78,71 @@ with Dollars and Dogecoins.
 Options
 =========
 
--S package_origin      Package origin, it can be
-                       'ur' and 'fur'.
--P package_publisher   Package publisher.
--r target_revision     Package target revision.
--w work_dir            Work directory.
--b <y/n>               Whether to run the program
-                       after installed.
--d <y/n>               Whether to skip dependencies
-                       check when installing.
+-S package-origin
 
--h                     Displays help message.
--c                     Enable color output
--v                     Enable verbose output
+  Package origin, it can be
+  'ur' and 'fur'.
+
+
+-P package-publisher
+
+  Package publisher.
+
+
+-r target-revision
+
+  Package target revision.
+
+
+-w work-dir
+
+  Work directory.
+
+
+-b <y/n>
+
+  Whether to run the program
+  after installed.
+
+-d <y/n>
+
+  Whether to skip dependencies
+  check when installing.
+
+-h
+
+  Displays help message.
+
+
+-c
+
+  Enable color output.
+
+-v
+
+  Enable verbose output
+
 
 Bugs
 ====
 
 https://github.com/themartiancompany/ur/-/issues
 
+
 Copyright
 =========
 
 Copyright Pellegrino Prevete. AGPL-3.0.
 
+
 See also
 ========
 
-* ur-package-info
-* ur-packages
-* ur-publishers
-* ur-purchase
-* pub
-* aspe
+:man:`ur-package-info`
+:man:`ur-packages`
+:man:`ur-publishers`
+:man:`ur-purchase`
+:man:`pub`
+:man:`aspe`
 
 .. include:: variables.rst
