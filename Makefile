@@ -122,7 +122,7 @@ build-man:
 	  "build/variables.rst"; \
 	_HTTP_URL="$(_HTTP_URL)"; \
 	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
-	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
+	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
 	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
 	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
 	fi; \
@@ -188,13 +188,13 @@ build-man-html:
 	  *".html" \
 	  *".css" \
 	  "build"; \
-	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
+	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
 	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
 	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
 	fi; \
 	for _file in "build/"*"tags.html"; do \
 	  sed \
-	    "s|insert.domain.here|$${_MAN_HTTP_URL}|g" \
+	    "s|insert.domain.here|$${_HTTP_URL}|g" \
 	    -i \
 	    "$${_file}"; \
 	  sed \
