@@ -144,6 +144,8 @@ build-man-docutils:
 	echo \
 	  "$${PWD}"; \
 	for _file in $(MAN_FILES); do \
+	  echo \
+	    "Building manual for '$${_file}'."; \
 	  rst2man \
 	    "$${PWD}/$${_file}" \
 	    "$${PWD}/$${_file%.rst}"; \
