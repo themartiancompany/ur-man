@@ -46,9 +46,12 @@ The manuals in HTML format are published on
   https://ur.man.humaninstrumentalityproject.org).
 
 A mirror is on The Martian Company's
-Github source code mirror's (on
+Github on
 [`themartiancompany/ur-man`](
-  https://github.com/themartiancompany/ur-man))
+  https://github.com/themartiancompany/ur-man).
+
+A mirror of the manuals in HTML format is on
+the repository's
 [Github pages](
   https://themartiancompany.github.io/ur-man).
 
