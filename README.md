@@ -31,19 +31,26 @@
   <a
      href="https://github.com/themartiancompany/ur">
     <img
-       src="https://raw.githubusercontent.com/themartiancompany/ur-data/6e91ae9528911958fe859c8e99c214ee7fac0d40/ur-overlappin.png"
+       src="https://ur.data.humaninstrumentalityproject.org/ur-overlappin.png"
        width="500"
     />
   </a>
 </div>
 
 [Ur](
-  https://github.com/themartiancompany/ur)
+  https://ur.humaninstrumentalityproject.org)
 manuals.
 
 The manuals in HTML format are published on
-[&#x2011;`ur.man.humaninstrumentalityproject.org`](
+[`ur.man.humaninstrumentalityproject.org`](
   https://ur.man.humaninstrumentalityproject.org).
+
+A mirror is on The Martian Company's
+Github source code mirror's (on
+[`themartiancompany/ur-man`](
+  https://github.com/themartiancompany/ur-man))
+[Github pages](
+  https://themartiancompany.github.io/ur-man).
 
 ## Installation
 
