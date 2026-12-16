@@ -160,6 +160,8 @@ build-man-pandoc:
 	ls \
 	  -ls; \
 	for _file in $(MAN_FILES); do \
+	  echo \
+	    "Building manual for '$${_file}'."; \
 	  pandoc \
 	    --verbose \
 	    -M \
@@ -211,6 +213,8 @@ build-man-html-docutils:
 	cd \
 	  "build"; \
 	for _file in $(MAN_FILES); do \
+	echo \
+	  "Building HTML manual for '$${_file}'."; \
 	  cat \
 	    "$${_file%.rst}" | \
 	    groff \
@@ -219,6 +223,8 @@ build-man-html-docutils:
 	        "html" > \
 	    "$${_file%.1.rst}.html"; \
 	done; \
+	echo \
+	  "Building HTML manual index page."; \
 	rst2html \
 	  "$${PWD}/index.rst" \
 	  "$${PWD}/index.html"; \
@@ -228,6 +234,8 @@ build-man-html-pandoc:
 	cd \
 	  "build"; \
 	for _file in $(MAN_FILES); do \
+	  echo \
+	    "Building HTML manual for '$${_file}'."; \
 	  cat \
 	    "$${PWD}/$${_file%.rst}" | \
 	    groff \
@@ -257,6 +265,8 @@ build-man-html-pandoc:
 	    -vrf \
 	    "$${PWD}/$${_file%.1.rst}.temp.html"; \
 	done; \
+	echo \
+	  "Building HTML manual index."; \
 	rst2html \
 	  --initial-header-level=2 \
 	  "$${PWD}/index.rst" \
@@ -280,6 +290,8 @@ build-man-html-pandoc:
 	  -o \
 	    "$${PWD}/index.html" || \
 	true; \
+	echo \
+	  "Building AUTHORS file HTML page."; \
 	rst2html \
 	  --initial-header-level=2 \
 	  "$${PWD}/AUTHORS.rst" \
