@@ -76,7 +76,7 @@ gh-pages:
 	      "gh-pages" || \
 	git \
 	  clone \
-	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-man" \
+	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" \
 	    --branch \
 	      "gh-pages" \
 	    "build" || \
@@ -87,7 +87,7 @@ gh-pages:
 	  remote \
 	    add \
 	      "origin-$(_GITHUB_NS)" \
-	      "github:$(_GITHUB_NS)/$(_PROJECT)-man" || \
+	      "github:$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" || \
 	true; \
 	git \
 	  -C \
@@ -115,6 +115,7 @@ build-man:
 	  "build"
 	cp \
 	  $(MAN_FILES) \
+	  AUTHORS.rst \
 	  "build"; \
 	sed \
 	  "s/insert.version.here/$(_VERSION)/g" \
@@ -181,13 +182,19 @@ build-man-pandoc:
 build-man-html:
 
 	make \
-	  "build-man"; \
+	  build-man; \
+	sed \
+	  "s/insert.version.here/$(_VERSION)/g" \
+	  "index.variables.rst" > \
+	  "build/index.variables.rst"; \
 	cp \
 	  -v \
 	  "index.rst" \
 	  *".html" \
 	  *".css" \
 	  "build"; \
+	_HTTP_URL="$(_HTTP_URL)"; \
+	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
 	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "false" ]]; then \
 	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
 	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
@@ -203,6 +210,10 @@ build-man-html:
 	    "$${_file}"; \
 	done; \
 	for _file in "build/"*".rst"; do \
+	  sed \
+	    "s|insert.version.here|$(_VERSION)|g" \
+	    -i \
+	    "$${_file}"; \
 	  sed \
 	    "s|insert.domain.here|$${_HTTP_URL}|g" \
 	    -i \
