@@ -65,7 +65,7 @@ all: build-man
 
 install: install-doc install-man
 
-build-gh-pages:
+gh-pages:
 
 	make \
 	  build-man-html
@@ -181,7 +181,7 @@ build-man-pandoc:
 build-man-html:
 
 	make \
-	  build-man; \
+	  "build-man"; \
 	cp \
 	  -v \
 	  "index.rst" \
@@ -367,7 +367,7 @@ publish: publish-gh-pages
 publish-gh-pages:
 
 	make \
-	  "build-gh-pages"; \
+	  "gh-pages"; \
 	cd \
 	  "build"; \
 	git \
