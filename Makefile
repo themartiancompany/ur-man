@@ -356,7 +356,7 @@ publish-gh-pages:
 	  "build"; \
 	git \
 	  push \
-	    "origin" \
+	    "origin-$(_GITHUB_NS)" \
 	    "gh-pages" \
 	    --force
 
