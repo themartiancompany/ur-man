@@ -113,6 +113,9 @@ build-man:
 	mkdir \
 	  -p \
 	  "build"
+	cp \
+	  $(MAN_FILES) \
+	  "build"; \
 	sed \
 	  "s/insert.version.here/$(_VERSION)/g" \
 	  "variables.rst" > \
@@ -152,6 +155,8 @@ build-man-pandoc:
 	  build; \
 	echo \
 	  "$${PWD}"; \
+	ls \
+	  -ls; \
 	for _file in $(MAN_FILES); do \
 	  pandoc \
 	    --verbose \
@@ -172,6 +177,7 @@ build-man-html:
 	make \
 	  build-man; \
 	cp \
+	  -v \
 	  "index.rst" \
 	  *".html" \
 	  *".css" \
