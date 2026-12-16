@@ -67,13 +67,6 @@ install: install-doc install-man
 
 gh-pages:
 
-	make \
-	  build-man-html
-	git \
-	  init \
-	    "build" \
-	    --initial-branch \
-	      "gh-pages" || \
 	git \
 	  clone \
 	    "https://github.com/$(_GITHUB_NS)/$(_PROJECT)-$(_DATA_TYPE)" \
@@ -81,6 +74,14 @@ gh-pages:
 	      "gh-pages" \
 	    "build" || \
 	true; \
+	git \
+	  init \
+	    "build" \
+	    --initial-branch \
+	      "gh-pages" || \
+	true; \
+	make \
+	  build-man-html; \
 	git \
 	  -C \
 	    "build" \
