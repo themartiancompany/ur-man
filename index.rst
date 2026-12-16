@@ -31,7 +31,7 @@
 Ur reference client manual pages
 ==============================================================================
 
-.. image:: https://raw.githubusercontent.com/themartiancompany/ur-data/6e91ae9528911958fe859c8e99c214ee7fac0d40/ur-overlappin.png
+.. image:: https://ur.data.humaninstrumentalityproject.org/ur-overlappin.png
    :alt: Ur logo
    :width: 500px
    :align: center
