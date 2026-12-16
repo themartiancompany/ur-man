@@ -126,15 +126,15 @@ build-man:
 	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
 	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
 	fi; \
-	for _file in *".rst"; do \
+	for _file in "build/"*".rst"; do \
 	  sed \
 	    "s|insert.domain.here|$${_HTTP_URL}|g" \
 	    -i \
-	    "build/$${_file}"; \
+	    "$${_file}"; \
 	  sed \
 	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
 	    -i \
-	    "build/$${_file}"; \
+	    "$${_file}"; \
 	done; \
 	make \
 	  build-man-docutils
