@@ -126,14 +126,16 @@ build-man:
 	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
 	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
 	fi; \
-	sed \
-	  "s|insert.domain.here|$${_HTTP_URL}|g" \
-	  -i \
-	  "build/variables.rst"; \
-	sed \
-	  "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
-	  -i \
-	  "build/variables.rst"; \
+	for _file in *".rst"; do \
+	  sed \
+	    "s|insert.domain.here|$${_HTTP_URL}|g" \
+	    -i \
+	    "build/$${_file}"; \
+	  sed \
+	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	    -i \
+	    "build/$${_file}"; \
+	done; \
 	make \
 	  build-man-docutils
 
@@ -186,9 +188,23 @@ build-man-html:
 	  *".html" \
 	  *".css" \
 	  "build"; \
+	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
+	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
+	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
+	fi; \
 	for _file in *"tags.html"; do \
 	  sed \
 	    "s|insert.domain.here|$${_MAN_HTTP_URL}|g" \
+	    -i \
+	    "build/$${_file}"; \
+	  sed \
+	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
+	    -i \
+	    "build/$${_file}"; \
+	done; \
+	for _file in *".rst"; do \
+	  sed \
+	    "s|insert.domain.here|$${_HTTP_URL}|g" \
 	    -i \
 	    "build/$${_file}"; \
 	  sed \
