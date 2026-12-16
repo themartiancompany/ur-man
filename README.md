@@ -41,6 +41,10 @@
   https://github.com/themartiancompany/ur)
 manuals.
 
+The manuals in HTML format are published on
+[&#x2011;`ur.man.humaninstrumentalityproject.org`](
+  https://ur.man.humaninstrumentalityproject.org).
+
 ## Installation
 
 The manuals in this source repo
