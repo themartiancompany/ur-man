@@ -27,12 +27,17 @@
 SHELL ?= bash
 _VERSION ?= 0.1.1.1.1
 _PROJECT=ur
+_DATA_TYPE ?= man
 _GHPAGES_CUSTOM_DOMAIN ?= true
 _DOMAIN_ROOT ?= humaninstrumentalityproject.org
-_MAN_DOMAIN ?= $(_PROJECT).man.$(_DOMAIN_ROOT)
+_DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
+_DATA_DOMAIN ?= $(_PROJECT).$(_DATA_TYPE).$(_DOMAIN_ROOT)
 _GITHUB_NS ?= themartiancompany
-_GHPAGES_MAN_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-man
-_MAN_HTTP_URL ?= https://$(_MAN_DOMAIN)
+_GHPAGES_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-$(_DATA_TYPE)
+_GHPAGES_DATA_HTTP_URL ?= https://$(_GITHUB_NS).github.io/$(_PROJECT)-data
+_HTTP_URL ?= https://$(_DOMAIN)
+_DATA_HTTP_URL ?= https://$(_DATA_DOMAIN)
+HTML_GENERATOR ?= pandoc
 PREFIX ?= /usr/local
 DOC_DIR=$(DESTDIR)$(PREFIX)/share/doc/$(_PROJECT)
 DATA_DIR=$(DESTDIR)$(PREFIX)/share/$(_PROJECT)
@@ -81,14 +86,14 @@ build-gh-pages:
 	    "build" \
 	  remote \
 	    add \
-	      "origin" \
+	      "origin-$(_GITHUB_NS)" \
 	      "github:$(_GITHUB_NS)/$(_PROJECT)-man" || \
 	true; \
 	git \
 	  -C \
 	    "build" \
 	  pull \
-	    "origin" \
+	    "origin-$(_GITHUB_NS)" \
 	      "gh-pages" || \
 	true; \
 	cd \
@@ -112,16 +117,18 @@ build-man:
 	  "s/insert.version.here/$(_VERSION)/g" \
 	  "variables.rst" > \
 	  "build/variables.rst"; \
-	cp \
-	  $(MAN_FILES) \
-	  "variables.rst" \
-	  "build"; \
-	_MAN_HTTP_URL="$(_MAN_HTTP_URL)"; \
+	_HTTP_URL="$(_HTTP_URL)"; \
+	_DATA_HTTP_URL="$(_DATA_HTTP_URL)"; \
 	if [[ "$(_GHPAGES_CUSTOM_DOMAIN)" == "true" ]]; then \
-	  _MAN_HTTP_URL="$(_GHPAGES_MAN_HTTP_URL)"; \
+	  _HTTP_URL="$(_GHPAGES_HTTP_URL)"; \
+	  _DATA_HTTP_URL="$(_GHPAGES_DATA_HTTP_URL)"; \
 	fi; \
 	sed \
-	  "s|insert.domain.here|$${_MAN_HTTP_URL}|g" \
+	  "s|insert.domain.here|$${_HTTP_URL}|g" \
+	  -i \
+	  "build/variables.rst"; \
+	sed \
+	  "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
 	  -i \
 	  "build/variables.rst"; \
 	make \
@@ -172,6 +179,10 @@ build-man-html:
 	for _file in *"tags.html"; do \
 	  sed \
 	    "s|insert.domain.here|$${_MAN_HTTP_URL}|g" \
+	    -i \
+	    "build/$${_file}"; \
+	  sed \
+	    "s|insert.data.domain.here|$${_DATA_HTTP_URL}|g" \
 	    -i \
 	    "build/$${_file}"; \
 	done; \
