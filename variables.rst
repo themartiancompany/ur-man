@@ -14,7 +14,7 @@
 .. |ur-purchase| replace:: **ur-purchase**
 .. _ur-purchase:
      insert.domain.here/ur-purchase.html
-.. |pub| replace:: **pube**
+.. |pub| replace:: **pub**
 .. _pub:
      https://github.com/themartiancompany/pub
 .. _Ur documentation:
