@@ -18,6 +18,6 @@
 .. _pub:
      https://github.com/themartiancompany/pub
 .. _Ur documentation:
-     https://gitub.com/themartiancompany/ur-docs
+     https://ur.docs.humaninstrumentalityproject.org
 .. _Ur Github git repository:
      https://github.com/themartiancompany/ur
