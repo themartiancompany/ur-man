@@ -65,6 +65,20 @@ all: build-man
 
 install: install-doc install-man
 
+prepare-man:
+
+	_rst2man="$(
+	  command \
+	    -v \
+	    "rst2man" || \
+	  true)"; \
+	if [[ "${_rst2man}" != "" ]]; then \
+	  echo \
+	    "The 'rst2man' program is required" \
+	    "to build manuals." \
+	    1>&2; \
+	fi
+
 gh-pages:
 
 	git \
